@@ -190,7 +190,7 @@ _ci-templates/
 | Daiwajuki-DailyLogs | ✅ 採用済み | ci-next, deploy-cloudrun-next | `@v0` | issue #87 drift 対応で `ci-next` を追加反映（2026-08-22） |
 | builddeck | ✅ 採用済み | secret-scan | `@v0` | issue #69 drift 対応で adopters.json に追加（2026-07-18） |
 | Orders | ✅ 採用済み | ci-next, deploy-cloudrun-laravel, deploy-cloudrun-next | `@v0` | issue #87 drift 対応で adopters.json に追加（2026-08-22） |
-| 残り 6 | ⏳ 未採用 | — | — | Phase E で順次横展開（BidCalc / CompanyWebsite / ContractHub / genba-chosa / ICPForms / StridePlan） |
+| 残り 5 | ⏳ 未採用 | — | — | Phase E で順次横展開（BidCalc / CompanyWebsite / genba-chosa / ICPForms / StridePlan。ContractHub は 2026-11-29 に廃止） |
 
 確認コマンド（GitHub 上の実態を正とする。ローカルチェックアウトの `grep` はブランチ次第でズレるため非推奨）:
 ```bash
