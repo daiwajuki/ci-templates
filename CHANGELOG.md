@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/daiwajuki/ci-templates/compare/v0.30.0...v0.31.0) (2026-12-01)
+
+
+### Added
+
+* ci-next に colocate の 4 枠目を足す ([#117](https://github.com/daiwajuki/ci-templates/issues/117)) ([d0512b8](https://github.com/daiwajuki/ci-templates/commit/d0512b803a32adf409de7cb04cb8a2e5afd1c984))
+
 ## [0.30.0](https://github.com/daiwajuki/ci-templates/compare/v0.29.0...v0.30.0) (2026-10-31)
 
 
