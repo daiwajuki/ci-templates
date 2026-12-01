@@ -42,6 +42,9 @@ jobs:
 | `colocate-repo-3` | string | `''` | 3つ目の colocate 対象リポジトリ。`_auth` + `_design-system` に加えて業務基盤（`_catalog` 等）も `file:` 依存する consumer 向け |
 | `colocate-ref-3` | string | `''` | colocate-repo-3 のチェックアウト ref |
 | `colocate-path-3` | string | `''` | colocate-repo-3 の配置先 |
+| `colocate-repo-4` | string | `''` | 4つ目の colocate 対象リポジトリ。業務基盤（`_catalog` 等）がさらに別の基盤（`_ai` 等）に依存する consumer 向け |
+| `colocate-ref-4` | string | `''` | colocate-repo-4 のチェックアウト ref |
+| `colocate-path-4` | string | `''` | colocate-repo-4 の配置先 |
 
 ## secrets 一覧
 
@@ -146,6 +149,15 @@ jobs:
       colocate-repo-3: daiwajuki/catalog
       colocate-ref-3: catalog-v0.1.0
       colocate-path-3: ../_catalog
+```
+
+業務基盤がさらに別の基盤に依存するとき（`@daiwajuki/catalog` が `@daiwajuki/ai` を読む等）は 4 本目を使う。
+動き方は 1〜3 本目と同じ:
+
+```yaml
+      colocate-repo-4: daiwajuki/ai
+      colocate-ref-4: ai-v0.2.0
+      colocate-path-4: ../_ai
 ```
 
 ### lint のみ（typecheck・build はスキップ）
