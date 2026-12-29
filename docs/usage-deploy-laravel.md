@@ -71,6 +71,29 @@ jobs:
 | `route-to-latest` | boolean | `true` | 成功時に latest へ 100% トラフィック |
 | `timeout-minutes` | number | `20` | ジョブタイムアウト |
 | `additional-build-context-repos` | string | `''` | BuildKit additional build contexts (image モードのみ・後述) |
+| `cloudsql-instances` | string | `''` | 接続する Cloud SQL インスタンスの接続名（カンマ区切り）。指定時に `--add-cloudsql-instances` を付与 |
+| `cpu` | string | `''` | Cloud Run の CPU 数（例: `'1'`）。空なら継承（後述） |
+| `memory` | string | `''` | メモリ（例: `1Gi`）。空なら継承 |
+| `concurrency` | string | `''` | インスタンスあたり同時リクエスト数（例: `'8'`）。空なら継承 |
+| `max-instances` | string | `''` | 最大インスタンス数（例: `'5'`）。空なら継承 |
+| `cloudrun-timeout` | string | `''` | 1 リクエストの上限秒（例: `'300'`）。空なら継承 |
+
+## Cloud Run のリソース設定（cpu / memory / concurrency など）
+
+```yaml
+with:
+  cpu: '1'
+  memory: 1Gi
+  concurrency: '8'      # PHP_CLI_SERVER_WORKERS と同じ値にする
+  max-instances: '5'    # DB 接続の上限 = concurrency × max-instances（この例では 40）
+  cloudrun-timeout: '300'
+```
+
+指定した項目だけがデプロイのたびに反映され、空の項目は既存リビジョンの設定を引き継ぐ。
+
+> `gcloud run services update --memory=... --concurrency=...` を手で打って維持する運用は避けること。
+> 打ち忘れても気づけず（手順書の値が 4 か月近く本番に入っていなかった例がある）、
+> このテンプレートはトラフィックを**リビジョン名で固定**するため、打っても次のデプロイまで反映されない。
 
 ## inputs.additional-build-context-repos (v0.7+)
 

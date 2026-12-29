@@ -40,6 +40,33 @@ on:
             APP_KEY=icp-cost-hub-app-key:latest
         type: string
         default: ''
+      cpu:
+        description: 'Cloud Run の CPU 数（例: 1）。空なら既存リビジョンの設定を継承。'
+        type: string
+        default: ''
+      memory:
+        description: 'Cloud Run のメモリ（例: 1Gi）。空なら既存リビジョンの設定を継承。'
+        type: string
+        default: ''
+      concurrency:
+        description: |
+          Cloud Run のインスタンスあたり同時リクエスト数（例: 8）。空なら継承。
+          `php artisan serve` で配信するアプリは PHP_CLI_SERVER_WORKERS と同じ値にする
+          （多いと、ワーカーが空くまでコンテナの中で待つだけになる）。
+        type: string
+        default: ''
+      max-instances:
+        description: |
+          Cloud Run の最大インスタンス数（例: 5）。空なら継承。
+          DB 接続数の上限は「concurrency × max-instances」で見積もる。
+        type: string
+        default: ''
+      cloudrun-timeout:
+        description: |
+          Cloud Run のリクエストタイムアウト秒（例: 300）。空なら継承。
+          ジョブ全体の timeout-minutes とは別物（こちらは 1 リクエストの上限）。
+        type: string
+        default: ''
       smoke-health-path:
         description: スモークテストのヘルスエンドポイント（200 期待）
         type: string
@@ -289,6 +316,30 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ inputs.service-name }}
 
       # ─── デプロイ（source / image 共通） ─────────────────────────────────
+      # 指定された入力だけフラグを組み立てる（fastapi 版と同じ形）。未指定の項目は付与せず
+      # 既存リビジョンの設定を継承する（後方互換）。
+      - name: Compute Cloud Run deploy flags
+        id: resource-flags
+        env:
+          CPU: ${{ inputs.cpu }}
+          MEMORY: ${{ inputs.memory }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+          MAX_INSTANCES: ${{ inputs.max-instances }}
+          CR_TIMEOUT: ${{ inputs.cloudrun-timeout }}
+          CLOUDSQL: ${{ inputs.cloudsql-instances }}
+        run: |
+          set -euo pipefail
+          flags=""
+          if [ -n "$CPU" ]; then flags="$flags --cpu=$CPU"; fi
+          if [ -n "$MEMORY" ]; then flags="$flags --memory=$MEMORY"; fi
+          if [ -n "$CONCURRENCY" ]; then flags="$flags --concurrency=$CONCURRENCY"; fi
+          if [ -n "$MAX_INSTANCES" ]; then flags="$flags --max-instances=$MAX_INSTANCES"; fi
+          if [ -n "$CR_TIMEOUT" ]; then flags="$flags --timeout=$CR_TIMEOUT"; fi
+          if [ -n "$CLOUDSQL" ]; then flags="$flags --add-cloudsql-instances=$CLOUDSQL"; fi
+          flags="$(echo "$flags" | xargs || true)"  # 前後空白 trim
+          echo "value=$flags" >> "$GITHUB_OUTPUT"
+          echo "Cloud Run deploy flags: ${flags:-<none, inherit existing>}"
+
       - name: Deploy to Cloud Run
         id: deploy
         uses: google-github-actions/deploy-cloudrun@v2
@@ -299,9 +350,8 @@ jobs:
           region: ${{ steps.region.outputs.value }}
           env_vars: ${{ inputs.env-vars }}
           secrets: ${{ inputs.secrets-yaml }}
-          # Cloud SQL 接続を条件付きで付与（input 空なら no-op、後方互換）
-          flags: >-
-            ${{ inputs.cloudsql-instances != '' && format('--add-cloudsql-instances={0}', inputs.cloudsql-instances) || '' }}
+          # 空文字なら追加フラグなし（既存設定を継承）。後方互換。
+          flags: ${{ steps.resource-flags.outputs.value }}
 
       - name: Route 100% traffic to latest Ready revision
         id: traffic
