@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/daiwajuki/ci-templates/compare/v0.31.0...v0.32.0) (2026-12-29)
+
+
+### Added
+
+* **deploy-laravel:** Cloud Run のリソース設定を渡す入力を追加する ([#119](https://github.com/daiwajuki/ci-templates/issues/119)) ([7c589ea](https://github.com/daiwajuki/ci-templates/commit/7c589eac6ce1b2850eac0066b13c22991e02b10c))
+
 ## [0.31.0](https://github.com/daiwajuki/ci-templates/compare/v0.30.0...v0.31.0) (2026-12-01)
 
 
