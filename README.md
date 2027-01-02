@@ -188,7 +188,6 @@ _ci-templates/
 | ICPSitePhotos | ✅ 採用済み | deploy-cloudrun-next | `@v0` | issue #64 で adopters.json に追加（2026-06-06） |
 | daiwa-ops-app | ✅ 採用済み | ci-next, deploy-cloudrun-next | `@v0` | issue #64 で adopters.json に追加（2026-06-06） |
 | Daiwajuki-DailyLogs | ✅ 採用済み | ci-next, deploy-cloudrun-next | `@v0` | issue #87 drift 対応で `ci-next` を追加反映（2026-08-22） |
-| builddeck | ✅ 採用済み | secret-scan | `@v0` | issue #69 drift 対応で adopters.json に追加（2026-07-18） |
 | Orders | ✅ 採用済み | ci-next, deploy-cloudrun-laravel, deploy-cloudrun-next | `@v0` | issue #87 drift 対応で adopters.json に追加（2026-08-22） |
 | 残り 5 | ⏳ 未採用 | — | — | Phase E で順次横展開（BidCalc / CompanyWebsite / genba-chosa / ICPForms / StridePlan。ContractHub は 2026-11-29 に廃止） |
 
